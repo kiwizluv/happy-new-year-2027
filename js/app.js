@@ -9,14 +9,14 @@ const T={
   greetNote:"Same second, same sky. Tap anywhere to light your own.",reasonsTitle:"Tap the sky",reasonBtn:"Light another one",reasonStart:"Every firework here is one thing I love about you.",reasonCount:(a,b)=>`${a} of ${b}`,
   letterTitle:"One last lantern, just for you",letterBtn:"Open the letter",oldBtn:"Read last year's letter again",oldTitle:"My letter from last New Year",yearTitle:"How we got here",photoTitle:"Places we went together",videoTitle:"Press play",notesTitle:"Four things I want to say",
   fortuneTitle:"Shake for your fortune",fortuneText:"Like siam si at the temple, except every stick in this cup is from me.",shakeBtn:"Shake the cup",stick:n=>`Stick ${n}`,
-  againBtn:"Count down again",wishLabel:`What do you wish for in ${Y}?`,wishNote:"It stays on your phone. You'll see it again at sunrise.",wishSend:"Release it",cancel:"Not now",close:"Close",prev:"Previous",next:"Next",wishBack:"You sent these up before midnight. May they come true.",
+  againBtn:"Count down again",wishLabel:`What do you wish for in ${Y}?`,wishNote:`It stays on your phone. You'll see it again at sunrise, and you can send it to ${M} then if you want.`,wishShare:`Send to ${M}`,wishCopied:`Copied. Paste it in your chat with ${M}.`,wishHello:`My wish for ${Y}:`,wishSend:"Release it",cancel:"Not now",close:"Close",prev:"Previous",next:"Next",wishBack:"You sent these up before midnight. May they come true.",
   sound:"Sound",langLabel:"เปลี่ยนเป็นภาษาไทย",greet:"Happy New Year",photo:n=>`Photo ${n}`},
  th:{indonesia:"อินโดนีเซีย",thailand:"ไทย",lead:`${H} มารอปี ${Y} ด้วยกันนะ`,note:"นาฬิกาของเราตรงกัน เที่ยงคืนเดียวกัน แค่อยู่คนละประเทศ",lastMinute:"นาทีสุดท้ายแล้ว เตรียมนับดังๆ ด้วยกันนะ!",
   enter:"เปิดเสียงแล้วรอด้วยกัน",open:`เปิดปี ${Y}`,openLead:`ปี ${Y} แล้วนะ ${H}`,openNote:"ท้องฟ้าพร้อมแล้ว เปิดเสียงด้วยนะ",wishBtn:"ปล่อยโคมขอพร",lateBtn:"นับถอยหลังจาก 10 ก่อน",downBtn:"ยังมีอีกเรื่องที่ต้องฉลอง",light:"จุดเทียน",blow:"เป่าเทียนด้วยกัน",relight:"จุดเทียนอีกครั้ง",units:["วัน","ชั่วโมง","นาที","วินาที"],
   greetNote:"วินาทีเดียวกัน ฟ้าผืนเดียวกัน แตะตรงไหนก็ได้เพื่อจุดพลุของเธอเอง",reasonsTitle:"แตะที่ท้องฟ้า",reasonBtn:"จุดอีกหนึ่งลูก",reasonStart:"พลุทุกลูกตรงนี้ คือหนึ่งสิ่งที่ฉันรักในตัวเธอ",reasonCount:(a,b)=>`${a} จาก ${b}`,
   letterTitle:"โคมดวงสุดท้าย สำหรับเธอคนเดียว",letterBtn:"เปิดจดหมาย",oldBtn:"อ่านจดหมายปีที่แล้วอีกครั้ง",oldTitle:"จดหมายของฉันจากปีใหม่ที่แล้ว",yearTitle:"กว่าจะมาถึงวันนี้",photoTitle:"ที่ที่เราไปด้วยกัน",videoTitle:"กดเล่นดูนะ",notesTitle:"สี่เรื่องที่อยากบอกเธอ",
   fortuneTitle:"เขย่าเซียมซีรับปีใหม่",fortuneText:"เหมือนเซียมซีที่วัด แต่ทุกใบในกระบอกนี้มาจากฉัน",shakeBtn:"เขย่าเซียมซี",stick:n=>`ใบที่ ${n}`,
-  againBtn:"นับถอยหลังอีกครั้ง",wishLabel:`ปี ${Y} เธออยากขอพรอะไร`,wishNote:"คำขอจะอยู่ในเครื่องของเธอ แล้วจะได้เห็นอีกครั้งตอนพระอาทิตย์ขึ้น",wishSend:"ปล่อยโคม",cancel:"ยังก่อน",close:"ปิด",prev:"ก่อนหน้า",next:"ถัดไป",wishBack:"คำขอที่เธอปล่อยขึ้นไปก่อนเที่ยงคืน ขอให้เป็นจริงนะ",
+  againBtn:"นับถอยหลังอีกครั้ง",wishLabel:`ปี ${Y} เธออยากขอพรอะไร`,wishNote:`คำขอจะอยู่ในเครื่องของเธอ แล้วจะได้เห็นอีกครั้งตอนพระอาทิตย์ขึ้น ถ้าอยากส่งให้ ${M} ก็ส่งได้ตอนนั้น`,wishShare:`ส่งให้ ${M}`,wishCopied:`คัดลอกแล้ว วางในแชตกับ ${M} ได้เลย`,wishHello:`คำขอพรปี ${Y} ของฉัน:`,wishSend:"ปล่อยโคม",cancel:"ยังก่อน",close:"ปิด",prev:"ก่อนหน้า",next:"ถัดไป",wishBack:"คำขอที่เธอปล่อยขึ้นไปก่อนเที่ยงคืน ขอให้เป็นจริงนะ",
   sound:"เสียง",langLabel:"Switch to English",greet:"Happy New Year",photo:n=>`รูปที่ ${n}`}
 };
 const store={get(k,d){try{return JSON.parse(localStorage.getItem("ny27_"+k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem("ny27_"+k,JSON.stringify(v))}catch(e){}}};
@@ -95,7 +95,18 @@ stage.addEventListener("pointerdown",e=>{ if(state!=="party"||e.target.closest("
 /* ---------- Wishes ---------- */
 $("wishBtn").onclick=()=>$("wishBox").showModal(); $("wishCancel").onclick=()=>$("wishBox").close();
 $("wishForm").onsubmit=e=>{ e.preventDefault(); const v=$("wishText").value.trim(); if(!v) return; store.set("wishes",[...store.get("wishes",[]),v].slice(-12)); sky.lamp({x:.5,size:1.15,text:v,y:.98,fast:1.5}); Sound.chime(); $("wishText").value=""; $("wishBox").close(); };
-function renderWishes(){ const w=store.get("wishes",[]); $("wishes").replaceChildren(...(w.length?[el("p",t("wishBack")),...w.map(x=>el("blockquote",x))]:[])); }
+function renderWishes(){ const w=store.get("wishes",[]); $("wishes").replaceChildren(...(w.length?[el("p",t("wishBack")),...w.map(x=>el("blockquote",x)),wishShare(w)]:[])); }
+/* nothing is sent by the page: it opens the phone's share menu, or copies the text where there is none */
+function wishShare(w){
+  const d=el("div"),b=el("button",t("wishShare")),n=el("p"),text=[t("wishHello"),...w].join("\n"); d.className="wishShare"; b.className="btn"; b.type="button"; n.setAttribute("role","status"); d.append(b,n);
+  b.onclick=async()=>{
+    if(navigator.share) try{ await navigator.share({text}); return; }catch(e){ if(e.name==="AbortError") return; }
+    try{ await navigator.clipboard.writeText(text); }
+    catch(e){ const a=el("textarea"); a.value=text; a.style.cssText="position:fixed;opacity:0"; d.append(a); a.select(); const ok=document.execCommand("copy"); a.remove(); if(!ok){ prompt(t("wishShare"),text); return; } }
+    n.textContent=t("wishCopied");
+  };
+  return d;
+}
 
 /* ---------- Five months ---------- */
 const A=ISI.anniversary, anniv=$("anniv"); let lit=0, blown=false, wait=false;
