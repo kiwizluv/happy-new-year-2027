@@ -55,28 +55,15 @@ const ISI = {
 
   /* ---------- SURAT TAHUN INI (muncul paling akhir) ----------
      Satu baris "..." = satu paragraf. */
-  surat: {
-    en: [
-      "My baby nune,",
-      "It's 2027. You in Thailand, me in Indonesia, and the new year still reached us at exactly the same second. I like that about us.",
-      "And tonight is ours twice: a new year, and five months of our new chapter.",
-      "Last New Year I made you a website too. Thank you for still being here to open the second one.",
-      "2026 was not always easy. Thank you for our new chapter, for your patience, and for every small good morning that made the distance feel shorter.",
-      "This year I want more ordinary days with you: long calls, silly jokes, falling asleep on video call. And one day, a midnight where I am standing right next to you.",
-      "Happy New Year, teerak. I love you.",
-      "William"
-    ],
-    th: [
-      "ถึง baby nune ของฉัน",
-      "ปี 2027 แล้วนะ เธออยู่ไทย ฉันอยู่อินโดนีเซีย แต่ปีใหม่ก็มาถึงเราในวินาทีเดียวกันพอดี ฉันชอบเรื่องนี้ของเรามากเลย",
-      "คืนนี้เลยเป็นคืนพิเศษของเราสองเท่า ทั้งปีใหม่ และครบห้าเดือนของบทใหม่ของเรา",
-      "ปีใหม่ที่แล้วฉันก็ทำเว็บไซต์ให้เธอเหมือนกัน ขอบคุณนะที่ยังอยู่ตรงนี้ เพื่อเปิดเว็บที่สองด้วยกัน",
-      "ปี 2026 ไม่ได้ง่ายเสมอไป ขอบคุณสำหรับบทใหม่ของเรา ขอบคุณที่อดทน และขอบคุณสำหรับทุกคำว่าอรุณสวัสดิ์ที่ทำให้ระยะทางรู้สึกสั้นลง",
-      "ปีนี้ฉันอยากมีวันธรรมดาๆ กับเธอให้มากขึ้น คุยกันนานๆ เล่นมุกตลกๆ หลับไปพร้อมกันในวิดีโอคอล และสักวันหนึ่ง ขอให้มีเที่ยงคืนที่ฉันได้ยืนอยู่ข้างๆ เธอจริงๆ",
-      "สวัสดีปีใหม่นะที่รัก ฉันรักเธอ",
-      "William"
-    ]
-  },
+  surat: [
+    "My future wife,",
+    "Happy New Year na khapp, teerak khong nuu, and happy 5 months anniversary duai naa. I'm excited and happy jung that we can pass all this and be together now. I love you so much na. Thank you for still being beside me, and we are still fighting together na.",
+    "I hope this year we are better together na. I hope we mai dai argue too much. I hope we are happy together, and we can take care of each other, and I hope we ka can meet this year na.",
+    "And about every good thing, I hope it comes to you duai na. I'm happy for all na.",
+    "I love you so much. You are my special person, my kon narak suai mak. Remember to always smile na. This year we tong happy many many na. We tungjai together na.",
+    "I love you so much.",
+    "Your future husband"
+  ],
 
   /* ---------- SURAT TAHUN LALU (surat asli dari web versi lama) ----------
      Kalau tidak mau ditampilkan, ganti jadi:  suratLama: [],  */
