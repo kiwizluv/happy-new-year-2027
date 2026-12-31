@@ -117,6 +117,25 @@ const ISI = {
     { file: "assets/foto/20.webp", tulisan: "One more moment I’m thankful I get to keep." }
   ],
 
+  /* ---------- FOTO BAJU KEMBAR ----------
+     Foto video call kalian, bagian sendiri setelah galeri di atas. Nune di atas, William di bawah. */
+  fotoKembar: [
+    { file: "assets/foto-kembar/1.webp", tulisan: { en: "Big smile, peace sign, matching shirts.", th: "ยิ้มกว้าง ชูสองนิ้ว ใส่เสื้อคู่กัน" } },
+    { file: "assets/foto-kembar/2.webp", tulisan: { en: "Half a heart from you, half a heart from me.", th: "หัวใจครึ่งหนึ่งจากเธอ อีกครึ่งจากฉัน" } },
+    { file: "assets/foto-kembar/3.webp", tulisan: { en: "Same pose, two countries.", th: "ท่าเดียวกัน แต่อยู่คนละประเทศ" } },
+    { file: "assets/foto-kembar/4.webp", tulisan: { en: "Sleepy face, still so cute.", th: "ทำหน้าง่วงก็ยังน่ารัก" } },
+    { file: "assets/foto-kembar/5.webp", tulisan: { en: "Look at that little smile.", th: "ดูรอยยิ้มเล็กๆ นั่นสิ" } },
+    { file: "assets/foto-kembar/6.webp", tulisan: { en: "You pout, I pretend to be cool.", th: "เธอทำปากจู๋ ส่วนฉันแกล้งทำเท่" } },
+    { file: "assets/foto-kembar/7.webp", tulisan: { en: "My favourite person to take photos with.", th: "คนที่ฉันชอบถ่ายรูปด้วยที่สุด" } },
+    { file: "assets/foto-kembar/8.webp", tulisan: { en: "Kiss for the camera.", th: "จุ๊บให้กล้องหนึ่งที" } },
+    { file: "assets/foto-kembar/9.webp", tulisan: { en: "This one makes me smile too.", th: "รูปนี้ทำให้ฉันยิ้มตามเลย" } },
+    { file: "assets/foto-kembar/10.webp", tulisan: { en: "Minnie on yours, Mickey on mine.", th: "ของเธอมินนี่ ของฉันมิกกี้" } },
+    { file: "assets/foto-kembar/11.webp", tulisan: { en: "Hiding behind our phones.", th: "แอบอยู่หลังมือถือกันทั้งคู่" } },
+    { file: "assets/foto-kembar/12.webp", tulisan: { en: "Busy checking the photos.", th: "มัวแต่เช็กรูปกันอยู่" } },
+    { file: "assets/foto-kembar/13.webp", tulisan: { en: "The very serious one.", th: "รูปนี้จริงจังมาก" } },
+    { file: "assets/foto-kembar/14.webp", tulisan: { en: "Not ready yet, still my favourite.", th: "ยังไม่ทันพร้อม แต่ฉันก็ชอบ" } }
+  ],
+
   /* ---------- VIDEO ----------
      Taruh video di assets/video/ lalu tulis namanya di sini. Pakai format .mp4.
      Bisa lebih dari satu: tambah baris baru. */

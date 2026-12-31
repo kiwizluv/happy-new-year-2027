@@ -12,7 +12,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anuphan:wght@400;500;600&family=Chonburi&family=Sriracha&display=swap">
-<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/style.css?v=5">
 </head>
 <body data-state="before">
 
@@ -104,6 +104,15 @@
       <div id="strip" class="strip" tabindex="0"></div>
     </section>
 
+    <!-- ===== Matching shirts, photo booth ===== -->
+    <section class="booth" id="booth">
+      <div class="stripHead">
+        <h2 data-t="boothTitle"></h2>
+        <div class="arrows"><button type="button" id="boothPrev"></button><button type="button" id="boothNext"></button></div>
+      </div>
+      <div id="boothStrip" class="boothStrip" tabindex="0"></div>
+    </section>
+
     <section class="film" id="film">
       <h2 data-t="videoTitle"></h2>
       <div id="videos"></div>
@@ -168,11 +177,11 @@
 <audio id="song" loop preload="auto"></audio>
 <canvas id="confetti" aria-hidden="true"></canvas>
 
-<script src="isi.js"></script>
-<script src="js/scenery.js"></script>
-<script src="js/couple.js"></script>
-<script src="js/sound.js"></script>
-<script src="js/fireworks.js"></script>
-<script src="js/app.js"></script>
+<script src="isi.js?v=5"></script>
+<script src="js/scenery.js?v=5"></script>
+<script src="js/couple.js?v=5"></script>
+<script src="js/sound.js?v=5"></script>
+<script src="js/fireworks.js?v=5"></script>
+<script src="js/app.js?v=5"></script>
 </body>
 </html>

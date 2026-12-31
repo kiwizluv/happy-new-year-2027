@@ -7,14 +7,14 @@ const T={
  en:{indonesia:"Indonesia",thailand:"Thailand",lead:`${H}, wait for ${Y} with me`,note:"Our clocks say the same thing. One midnight, two countries.",lastMinute:"Last minute. Get ready to count out loud!",
   enter:"Turn the sound on and wait",open:`Open ${Y}`,openLead:`It's ${Y}, ${H}`,openNote:"The sky is ready when you are. Best with sound.",wishBtn:"Release a wish",lateBtn:"Count from 10 first",downBtn:"One more thing to celebrate",light:"Light a candle",blow:"Blow them out together",relight:"Light them again",units:["days","hours","minutes","seconds"],
   greetNote:"Same second, same sky. Tap anywhere to light your own.",reasonsTitle:"Tap the sky",reasonBtn:"Light another one",reasonStart:"Every firework here is one thing I love about you.",reasonCount:(a,b)=>`${a} of ${b}`,
-  letterTitle:"One last lantern, just for you",letterBtn:"Open the letter",oldBtn:"Read last year's letter again",oldTitle:"My letter from last New Year",yearTitle:"How we got here",photoTitle:"Places we went together",videoTitle:"Press play",notesTitle:"Four things I want to say",
+  letterTitle:"One last lantern, just for you",letterBtn:"Open the letter",oldBtn:"Read last year's letter again",oldTitle:"My letter from last New Year",yearTitle:"How we got here",photoTitle:"Places we went together",boothTitle:"Matching shirts, two countries",videoTitle:"Press play",notesTitle:"Four things I want to say",
   fortuneTitle:"Shake for your fortune",fortuneText:"Like siam si at the temple, except every stick in this cup is from me.",shakeBtn:"Shake the cup",stick:n=>`Stick ${n}`,
   againBtn:"Count down again",wishLabel:`What do you wish for in ${Y}?`,wishNote:`It stays on your phone. You'll see it again at sunrise, and you can send it to ${M} then if you want.`,wishShare:`Send to ${M}`,wishCopied:`Copied. Paste it in your chat with ${M}.`,wishHello:`My wish for ${Y}:`,wishSend:"Release it",cancel:"Not now",close:"Close",prev:"Previous",next:"Next",wishBack:"You sent these up before midnight. May they come true.",
   sound:"Sound",langLabel:"เปลี่ยนเป็นภาษาไทย",greet:"Happy New Year",photo:n=>`Photo ${n}`},
  th:{indonesia:"อินโดนีเซีย",thailand:"ไทย",lead:`${H} มารอปี ${Y} ด้วยกันนะ`,note:"นาฬิกาของเราตรงกัน เที่ยงคืนเดียวกัน แค่อยู่คนละประเทศ",lastMinute:"นาทีสุดท้ายแล้ว เตรียมนับดังๆ ด้วยกันนะ!",
   enter:"เปิดเสียงแล้วรอด้วยกัน",open:`เปิดปี ${Y}`,openLead:`ปี ${Y} แล้วนะ ${H}`,openNote:"ท้องฟ้าพร้อมแล้ว เปิดเสียงด้วยนะ",wishBtn:"ปล่อยโคมขอพร",lateBtn:"นับถอยหลังจาก 10 ก่อน",downBtn:"ยังมีอีกเรื่องที่ต้องฉลอง",light:"จุดเทียน",blow:"เป่าเทียนด้วยกัน",relight:"จุดเทียนอีกครั้ง",units:["วัน","ชั่วโมง","นาที","วินาที"],
   greetNote:"วินาทีเดียวกัน ฟ้าผืนเดียวกัน แตะตรงไหนก็ได้เพื่อจุดพลุของเธอเอง",reasonsTitle:"แตะที่ท้องฟ้า",reasonBtn:"จุดอีกหนึ่งลูก",reasonStart:"พลุทุกลูกตรงนี้ คือหนึ่งสิ่งที่ฉันรักในตัวเธอ",reasonCount:(a,b)=>`${a} จาก ${b}`,
-  letterTitle:"โคมดวงสุดท้าย สำหรับเธอคนเดียว",letterBtn:"เปิดจดหมาย",oldBtn:"อ่านจดหมายปีที่แล้วอีกครั้ง",oldTitle:"จดหมายของฉันจากปีใหม่ที่แล้ว",yearTitle:"กว่าจะมาถึงวันนี้",photoTitle:"ที่ที่เราไปด้วยกัน",videoTitle:"กดเล่นดูนะ",notesTitle:"สี่เรื่องที่อยากบอกเธอ",
+  letterTitle:"โคมดวงสุดท้าย สำหรับเธอคนเดียว",letterBtn:"เปิดจดหมาย",oldBtn:"อ่านจดหมายปีที่แล้วอีกครั้ง",oldTitle:"จดหมายของฉันจากปีใหม่ที่แล้ว",yearTitle:"กว่าจะมาถึงวันนี้",photoTitle:"ที่ที่เราไปด้วยกัน",boothTitle:"เสื้อคู่ของเรา จากสองประเทศ",videoTitle:"กดเล่นดูนะ",notesTitle:"สี่เรื่องที่อยากบอกเธอ",
   fortuneTitle:"เขย่าเซียมซีรับปีใหม่",fortuneText:"เหมือนเซียมซีที่วัด แต่ทุกใบในกระบอกนี้มาจากฉัน",shakeBtn:"เขย่าเซียมซี",stick:n=>`ใบที่ ${n}`,
   againBtn:"นับถอยหลังอีกครั้ง",wishLabel:`ปี ${Y} เธออยากขอพรอะไร`,wishNote:`คำขอจะอยู่ในเครื่องของเธอ แล้วจะได้เห็นอีกครั้งตอนพระอาทิตย์ขึ้น ถ้าอยากส่งให้ ${M} ก็ส่งได้ตอนนั้น`,wishShare:`ส่งให้ ${M}`,wishCopied:`คัดลอกแล้ว วางในแชตกับ ${M} ได้เลย`,wishHello:`คำขอพรปี ${Y} ของฉัน:`,wishSend:"ปล่อยโคม",cancel:"ยังก่อน",close:"ปิด",prev:"ก่อนหน้า",next:"ถัดไป",wishBack:"คำขอที่เธอปล่อยขึ้นไปก่อนเที่ยงคืน ขอให้เป็นจริงนะ",
   sound:"เสียง",langLabel:"Switch to English",greet:"Happy New Year",photo:n=>`รูปที่ ${n}`}
@@ -89,7 +89,8 @@ $("enterBtn").onclick=()=>{ const wasGate=state==="gate"; arm(); if(wasGate) par
 $("lateBtn").onclick=()=>{ arm(); target=now()+10400; setState("before"); };
 $("againBtn").onclick=()=>{ clearAll(); arm(); Sound.fade(0); scrollTo({top:0,behavior:"instant"}); target=now()+10900; $("greet").classList.remove("show"); setState("before"); };
 $("downBtn").onclick=()=>$("anniv").scrollIntoView();
-let loaded=false; function preload(){ if(loaded) return; loaded=true; ISI.foto.forEach(f=>{ new Image().src=f.file; }); document.querySelectorAll("#videos video").forEach(v=>{ v.preload="auto"; v.load(); }); }
+const BOOTH=ISI.fotoKembar||[];
+let loaded=false; function preload(){ if(loaded) return; loaded=true; [...ISI.foto,...BOOTH].forEach(f=>{ new Image().src=f.file; }); document.querySelectorAll("#videos video").forEach(v=>{ v.preload="auto"; v.load(); }); }
 stage.addEventListener("pointerdown",e=>{ if(state!=="party"||e.target.closest("button")) return; const r=$("sky").getBoundingClientRect(); sky.launch((e.clientX-r.left)/r.width,Math.min(.8,Math.max(.06,(e.clientY-r.top)/r.height))); });
 
 /* ---------- Wishes ---------- */
@@ -150,13 +151,15 @@ $("oldBtn").onclick=()=>{ $("oldBox").showModal(); $("oldBox").scrollTop=0; }; i
 $("oldBody").replaceChildren(...ISI.suratLama.map(x=>el("p",x)));
 
 /* ---------- Photos ---------- */
-let cur=0; function view(i){ cur=(i+ISI.foto.length)%ISI.foto.length; const f=ISI.foto[cur]; $("viewImg").src=f.file; $("viewImg").alt=t("photo")(cur+1); $("viewCap").textContent=L(f.tulisan); }
-ISI.foto.forEach((f,i)=>{ const b=el("button",null,i%5===0?"big":""); b.type="button"; const im=el("img"); im.loading="lazy"; im.src=f.file; b.append(im); b.onclick=()=>{ view(i); $("viewer").showModal(); }; $("strip").append(b); });
+let cur=0, album=ISI.foto; function view(i,from){ album=from||album; cur=(i+album.length)%album.length; const f=album[cur]; $("viewImg").src=f.file; $("viewImg").alt=t("photo")(cur+1); $("viewCap").textContent=L(f.tulisan); }
+ISI.foto.forEach((f,i)=>{ const b=el("button",null,i%5===0?"big":""); b.type="button"; const im=el("img"); im.loading="lazy"; im.src=f.file; b.append(im); b.onclick=()=>{ view(i,ISI.foto); $("viewer").showModal(); }; $("strip").append(b); });
+BOOTH.forEach((f,i)=>{ const b=el("button"); b.type="button"; const im=el("img"); im.loading="lazy"; im.src=f.file; im.alt=""; b.append(im); b.onclick=()=>{ view(i,BOOTH); $("viewer").showModal(); }; $("boothStrip").append(b); }); $("booth").hidden=!BOOTH.length;
 $("viewPrev").onclick=()=>view(cur-1); $("viewNext").onclick=()=>view(cur+1);
 $("viewer").addEventListener("keydown",e=>{ if(e.key==="ArrowLeft") view(cur-1); if(e.key==="ArrowRight") view(cur+1); });
 let sx=null; $("viewImg").addEventListener("touchstart",e=>sx=e.touches[0].clientX,{passive:true}); $("viewImg").addEventListener("touchend",e=>{ const d=e.changedTouches[0].clientX-sx; if(Math.abs(d)>45) view(cur+(d<0?1:-1)); });
 const chev=d=>`<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="${d}"/></svg>`;
 $("stripPrev").innerHTML=chev("M15 5l-7 7 7 7"); $("stripNext").innerHTML=chev("M9 5l7 7-7 7");
+$("boothPrev").innerHTML=chev("M15 5l-7 7 7 7"); $("boothNext").innerHTML=chev("M9 5l7 7-7 7"); $("boothPrev").onclick=()=>$("boothStrip").scrollBy({left:-innerWidth*.7,behavior:"smooth"}); $("boothNext").onclick=()=>$("boothStrip").scrollBy({left:innerWidth*.7,behavior:"smooth"});
 $("stripPrev").onclick=()=>$("strip").scrollBy({left:-innerWidth*.7,behavior:"smooth"}); $("stripNext").onclick=()=>$("strip").scrollBy({left:innerWidth*.7,behavior:"smooth"});
 document.querySelectorAll("[data-close]").forEach(b=>b.onclick=()=>b.closest("dialog").close()); document.querySelectorAll("dialog").forEach(d=>d.addEventListener("click",e=>{ if(e.target===d) d.close(); }));
 
@@ -182,6 +185,7 @@ function paint(){
   $("noteList").replaceChildren(...ISI.pesan.map(x=>{ const a=el("article"); a.append(el("h3",L(x.judul)),el("p",L(x.isi))); return a; }));
   document.querySelectorAll("#videos figcaption").forEach((c,i)=>c.textContent=L(ISI.video[i].judul));
   document.querySelectorAll("#strip button").forEach((b,i)=>b.setAttribute("aria-label",`${t("photo")(i+1)}: ${L(ISI.foto[i].tulisan)}`));
+  document.querySelectorAll("#boothStrip button").forEach((b,i)=>b.setAttribute("aria-label",`${t("photo")(i+1)}: ${L(BOOTH[i].tulisan)}`)); $("boothPrev").setAttribute("aria-label",t("prev")); $("boothNext").setAttribute("aria-label",t("next"));
   $("stripPrev").setAttribute("aria-label",t("prev")); $("stripNext").setAttribute("aria-label",t("next"));
   $("closing").textContent=L(ISI.penutup); showReason(); slip(); annivPaint(); buttons(); renderWishes(); shownSec=null;
 }

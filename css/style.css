@@ -113,6 +113,14 @@ canvas{display:block}
 .strip img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s}
 .strip button:hover img{transform:scale(1.04)}
 
+.booth{background:var(--plum)}
+.booth .stripHead{gap:24px;margin-bottom:30px}.booth h2{max-width:13em}
+.boothStrip{display:flex;gap:clamp(14px,2vw,26px);overflow-x:auto;margin:0 calc(var(--gut)*-1);padding:14px var(--gut) 34px;scroll-snap-type:x proximity;scroll-padding:var(--gut);scrollbar-color:#ffc65c99 transparent}
+.boothStrip button{flex:none;width:min(64vw,270px);padding:10px 10px 30px;background:#fff4e2;border-radius:4px;scroll-snap-align:start;box-shadow:0 14px 30px #120b3666;transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.boothStrip button:nth-child(odd){rotate:-1.2deg}.boothStrip button:nth-child(even){rotate:1deg}
+.boothStrip button:hover{transform:translateY(-6px)}
+.boothStrip img{display:block;width:100%;height:auto;aspect-ratio:800/1402}
+
 .film{background:linear-gradient(var(--plum),var(--magenta));text-align:center}
 #videos{display:flex;flex-wrap:wrap;gap:40px;justify-content:center;margin-top:44px}
 #videos figure{max-width:100%}
