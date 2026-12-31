@@ -5,16 +5,16 @@ const $=id=>document.getElementById(id), body=document.body, stage=$("stage"), H
 /* ---------- Words of the interface ---------- */
 const T={
  en:{indonesia:"Indonesia",thailand:"Thailand",lead:`${H}, wait for ${Y} with me`,note:"Our clocks say the same thing. One midnight, two countries.",lastMinute:"Last minute. Get ready to count out loud!",
-  enter:"Turn the sound on and wait",open:`Open ${Y}`,openLead:`It's ${Y}, ${H}`,openNote:"The sky is ready when you are. Best with sound.",wishBtn:"Release a wish",lateBtn:"Count from 10 first",downBtn:"See what's inside",
+  enter:"Turn the sound on and wait",open:`Open ${Y}`,openLead:`It's ${Y}, ${H}`,openNote:"The sky is ready when you are. Best with sound.",wishBtn:"Release a wish",lateBtn:"Count from 10 first",downBtn:"One more thing to celebrate",light:"Light a candle",blow:"Blow them out together",relight:"Light them again",units:["days","hours","minutes","seconds"],
   greetNote:"Same second, same sky. Tap anywhere to light your own.",reasonsTitle:"Tap the sky",reasonBtn:"Light another one",reasonStart:"Every firework here is one thing I love about you.",reasonCount:(a,b)=>`${a} of ${b}`,
-  letterTitle:"A lantern came down for you",letterBtn:"Open the letter",oldBtn:"Read last year's letter again",oldTitle:"My letter from last New Year",yearTitle:"How we got here",photoTitle:"Places we went together",videoTitle:"Press play",notesTitle:"Four things I want to say",
+  letterTitle:"One last lantern, just for you",letterBtn:"Open the letter",oldBtn:"Read last year's letter again",oldTitle:"My letter from last New Year",yearTitle:"How we got here",photoTitle:"Places we went together",videoTitle:"Press play",notesTitle:"Four things I want to say",
   fortuneTitle:"Shake for your fortune",fortuneText:"Like siam si at the temple, except every stick in this cup is from me.",shakeBtn:"Shake the cup",stick:n=>`Stick ${n}`,
   againBtn:"Count down again",wishLabel:`What do you wish for in ${Y}?`,wishNote:"It stays on your phone. You'll see it again at sunrise.",wishSend:"Release it",cancel:"Not now",close:"Close",prev:"Previous",next:"Next",wishBack:"You sent these up before midnight. May they come true.",
   sound:"Sound",langLabel:"เปลี่ยนเป็นภาษาไทย",greet:"Happy New Year",photo:n=>`Photo ${n}`},
  th:{indonesia:"อินโดนีเซีย",thailand:"ไทย",lead:`${H} มารอปี ${Y} ด้วยกันนะ`,note:"นาฬิกาของเราตรงกัน เที่ยงคืนเดียวกัน แค่อยู่คนละประเทศ",lastMinute:"นาทีสุดท้ายแล้ว เตรียมนับดังๆ ด้วยกันนะ!",
-  enter:"เปิดเสียงแล้วรอด้วยกัน",open:`เปิดปี ${Y}`,openLead:`ปี ${Y} แล้วนะ ${H}`,openNote:"ท้องฟ้าพร้อมแล้ว เปิดเสียงด้วยนะ",wishBtn:"ปล่อยโคมขอพร",lateBtn:"นับถอยหลังจาก 10 ก่อน",downBtn:"ดูข้างในกัน",
+  enter:"เปิดเสียงแล้วรอด้วยกัน",open:`เปิดปี ${Y}`,openLead:`ปี ${Y} แล้วนะ ${H}`,openNote:"ท้องฟ้าพร้อมแล้ว เปิดเสียงด้วยนะ",wishBtn:"ปล่อยโคมขอพร",lateBtn:"นับถอยหลังจาก 10 ก่อน",downBtn:"ยังมีอีกเรื่องที่ต้องฉลอง",light:"จุดเทียน",blow:"เป่าเทียนด้วยกัน",relight:"จุดเทียนอีกครั้ง",units:["วัน","ชั่วโมง","นาที","วินาที"],
   greetNote:"วินาทีเดียวกัน ฟ้าผืนเดียวกัน แตะตรงไหนก็ได้เพื่อจุดพลุของเธอเอง",reasonsTitle:"แตะที่ท้องฟ้า",reasonBtn:"จุดอีกหนึ่งลูก",reasonStart:"พลุทุกลูกตรงนี้ คือหนึ่งสิ่งที่ฉันรักในตัวเธอ",reasonCount:(a,b)=>`${a} จาก ${b}`,
-  letterTitle:"มีโคมลอยลงมาหาเธอ",letterBtn:"เปิดจดหมาย",oldBtn:"อ่านจดหมายปีที่แล้วอีกครั้ง",oldTitle:"จดหมายของฉันจากปีใหม่ที่แล้ว",yearTitle:"กว่าจะมาถึงวันนี้",photoTitle:"ที่ที่เราไปด้วยกัน",videoTitle:"กดเล่นดูนะ",notesTitle:"สี่เรื่องที่อยากบอกเธอ",
+  letterTitle:"โคมดวงสุดท้าย สำหรับเธอคนเดียว",letterBtn:"เปิดจดหมาย",oldBtn:"อ่านจดหมายปีที่แล้วอีกครั้ง",oldTitle:"จดหมายของฉันจากปีใหม่ที่แล้ว",yearTitle:"กว่าจะมาถึงวันนี้",photoTitle:"ที่ที่เราไปด้วยกัน",videoTitle:"กดเล่นดูนะ",notesTitle:"สี่เรื่องที่อยากบอกเธอ",
   fortuneTitle:"เขย่าเซียมซีรับปีใหม่",fortuneText:"เหมือนเซียมซีที่วัด แต่ทุกใบในกระบอกนี้มาจากฉัน",shakeBtn:"เขย่าเซียมซี",stick:n=>`ใบที่ ${n}`,
   againBtn:"นับถอยหลังอีกครั้ง",wishLabel:`ปี ${Y} เธออยากขอพรอะไร`,wishNote:"คำขอจะอยู่ในเครื่องของเธอ แล้วจะได้เห็นอีกครั้งตอนพระอาทิตย์ขึ้น",wishSend:"ปล่อยโคม",cancel:"ยังก่อน",close:"ปิด",prev:"ก่อนหน้า",next:"ถัดไป",wishBack:"คำขอที่เธอปล่อยขึ้นไปก่อนเที่ยงคืน ขอให้เป็นจริงนะ",
   sound:"เสียง",langLabel:"Switch to English",greet:"Happy New Year",photo:n=>`รูปที่ ${n}`}
@@ -30,7 +30,7 @@ if(q.has("demo")) target=Date.now()+(Math.max(3,+q.get("demo")||20))*1000; else 
 if(location.protocol.startsWith("http")&&!q.has("demo")&&!q.has("buka")){ const a=Date.now(); fetch(location.href,{method:"HEAD",cache:"no-store"}).then(r=>{ const d=Date.parse(r.headers.get("date")),b=Date.now(); if(d&&b-a<4000){ const o=d+500-(a+b)/2; if(Math.abs(o)>2500) offset=o; } if(state==="gate"&&now()<target){ lateLoad=false; setState("before"); } }).catch(()=>{}); }
 
 const sky=new Show($("sky"),$("water"));
-let tapSky=null, timers=[]; const later=(f,ms)=>timers.push(setTimeout(f,ms)); const clearAll=()=>{timers.forEach(clearTimeout);timers=[]};
+let annivSky=null, tapSky=null, timers=[]; const later=(f,ms)=>timers.push(setTimeout(f,ms)); const clearAll=()=>{timers.forEach(clearTimeout);timers=[]};
 
 function setState(s){ state=s; sky.hush=s!=="party"; body.dataset.state=s; body.classList.toggle("locked",s!=="party"); buttons(); shownSec=null; }
 function buttons(){
@@ -68,7 +68,7 @@ function party(){
   for(let i=0;i<22;i++) later(()=>sky.launch(.05+(i%11)*.09,.12+Math.random()*.3,i%3?"peony":"willow",null,.95),21500+i*150);
   later(()=>sky.launch(.5,.27,"heart","#ff5d8f",1.6),25600); later(()=>Confetti.go(110),25900);
   for(let i=0;i<12;i++) later(()=>sky.lamp({fast:1.7}),2500+i*900);
-  later(()=>{ $("after").hidden=false; tapSky=tapSky||new Show($("tapSky")); $("downBtn").hidden=false; body.classList.remove("locked"); renderWishes(); },10500);
+  later(()=>{ $("after").hidden=false; tapSky=tapSky||new Show($("tapSky")); if(!annivSky){ annivSky=new Show($("annivSky")); Drift.attach(annivSky); } landing.observe($("lantern")); $("downBtn").hidden=false; body.classList.remove("locked"); renderWishes(); },10500);
   later(ambient,28500);
 }
 function ambient(){ if(state!=="party") return; if(sky.visible&&!document.hidden){ sky.launch(.1+Math.random()*.8,.12+Math.random()*.36,null,null,.6+Math.random()*.4); if(Math.random()<.5&&sky.lamps.length<14) sky.lamp(); } later(ambient,900+Math.random()*1500); }
@@ -88,7 +88,7 @@ function arm(){ armed=true; Sound.set(true); soundUI(); awake(); }
 $("enterBtn").onclick=()=>{ const wasGate=state==="gate"; arm(); if(wasGate) party(); else { songNow(); buttons(); preload(); } };
 $("lateBtn").onclick=()=>{ arm(); target=now()+10400; setState("before"); };
 $("againBtn").onclick=()=>{ clearAll(); arm(); Sound.fade(0); scrollTo({top:0,behavior:"instant"}); target=now()+10900; $("greet").classList.remove("show"); setState("before"); };
-$("downBtn").onclick=()=>$("reasons").scrollIntoView();
+$("downBtn").onclick=()=>$("anniv").scrollIntoView();
 let loaded=false; function preload(){ if(loaded) return; loaded=true; ISI.foto.forEach(f=>{ new Image().src=f.file; }); document.querySelectorAll("#videos video").forEach(v=>{ v.preload="auto"; v.load(); }); }
 stage.addEventListener("pointerdown",e=>{ if(state!=="party"||e.target.closest("button")) return; const r=$("sky").getBoundingClientRect(); sky.launch((e.clientX-r.left)/r.width,Math.min(.8,Math.max(.06,(e.clientY-r.top)/r.height))); });
 
@@ -97,13 +97,42 @@ $("wishBtn").onclick=()=>$("wishBox").showModal(); $("wishCancel").onclick=()=>$
 $("wishForm").onsubmit=e=>{ e.preventDefault(); const v=$("wishText").value.trim(); if(!v) return; store.set("wishes",[...store.get("wishes",[]),v].slice(-12)); sky.lamp({x:.5,size:1.15,text:v,y:.98,fast:1.5}); Sound.chime(); $("wishText").value=""; $("wishBox").close(); };
 function renderWishes(){ const w=store.get("wishes",[]); $("wishes").replaceChildren(...(w.length?[el("p",t("wishBack")),...w.map(x=>el("blockquote",x))]:[])); }
 
+/* ---------- Five months ---------- */
+const A=ISI.anniversary, anniv=$("anniv"); let lit=0, blown=false, wait=false;
+$("cake").innerHTML=Couple.cake(); document.querySelectorAll(".puff").forEach(e=>e.innerHTML=`<svg viewBox="-13 -15 26 25" width="100%" style="display:block">${Couple.heart(0,0,1,"#ff5d8f")}</svg>`); document.querySelectorAll(".pal.bear").forEach(e=>e.innerHTML=Couple.bear()); document.querySelectorAll(".pal.bunny").forEach(e=>e.innerHTML=Couple.bunny());
+function annivPaint(pop){
+  const c=lit&&!blown?A.lilin[lit-1]:null; $("annivTitle").textContent=blown?L(A.ucapan):c?L(c.bulan):L(A.judul); $("annivBody").textContent=blown?L(A.pesan):c?L(c.cerita):L(A.pembuka);
+  $("annivBtn").textContent=blown?t("relight"):lit===5?t("blow"):t("light"); $("since").hidden=!blown;
+  anniv.dataset.lit=lit; anniv.style.setProperty("--lit",lit); anniv.classList.toggle("blown",blown); if(annivSky) annivSky.season=blown?6:lit;
+  document.querySelectorAll("#cake .candle").forEach((e,i)=>e.classList.toggle("lit",!blown&&i<lit));
+  if(pop){ const x=$("annivText"); x.classList.remove("new"); void x.offsetWidth; x.classList.add("new"); } sinceTick();
+}
+function sinceTick(){ if(!blown) return; const s=Math.max(0,Math.floor((now()-Date.parse(A.mulai))/1000)),v=[Math.floor(s/86400),Math.floor(s/3600)%24,Math.floor(s/60)%60,s%60],b=$("since"); if(b.children.length!==4) b.replaceChildren(...v.map(()=>{ const d=el("div"); d.append(el("b"),el("span")); return d; })); v.forEach((n,i)=>{ b.children[i].children[0].textContent=n; b.children[i].children[1].textContent=t("units")[i]; }); }
+setInterval(sinceTick,1000);
+function walk(ms){ anniv.classList.add("walking"); setTimeout(()=>anniv.classList.remove("walking"),ms); }
+function lightNext(){
+  if(wait) return;
+  if(blown){ blown=false; lit=0; walk(1500); return annivPaint(true); }
+  if(lit<5){ lit++; Sound.note(lit-1); walk(1500); annivPaint(true); wait=true; setTimeout(()=>wait=false,650); return; }
+  /* all five are lit: blow, dark, hug */
+  wait=true; anniv.classList.add("blowing"); Sound.blow();
+  setTimeout(()=>{ anniv.classList.remove("blowing"); anniv.classList.add("quietText"); blown=true; annivPaint(); walk(1100); },800);
+  setTimeout(()=>{ anniv.classList.add("hug"); Sound.bells(); Confetti.go(150,true); const S=annivSky; S.write("5",.24,2.2,Math.min(S.w*.42,S.h*.24)); [.14,.86].forEach((x,i)=>S.launch(x,.2+i*.05,"heart",null,.9)); },1900);
+  for(let i=0;i<4;i++) setTimeout(()=>annivSky.launch((i%2?.8:.05)+Math.random()*.15,.1+Math.random()*.24,i%2?"peony":"heart",null,.7),3600+i*480);
+  setTimeout(()=>{ annivSky.p.forEach(p=>{ if(p.hold){ p.age=p.hold; p.life=Math.min(p.life,.5); } }); },5000);
+  setTimeout(()=>{ anniv.classList.remove("quietText"); annivPaint(true); wait=false; },5600);
+}
+$("annivBtn").onclick=()=>{ if(!wait&&blown) anniv.classList.remove("hug"); lightNext(); }; $("cake").onclick=()=>{ if(!blown) lightNext(); };
+[$("bear"),$("bunny")].forEach(e=>e.onclick=()=>{ e.classList.remove("hop"); void e.offsetWidth; e.classList.add("hop"); Sound.chime(); const r=e.getBoundingClientRect(),q=anniv.getBoundingClientRect(); if(annivSky) annivSky.burst(r.left-q.left+r.width/2,r.top-q.top,"heart","#ff5d8f",.12); });
+
 /* ---------- Tap the sky ---------- */
 function nextReason(x=.2+Math.random()*.6,y=.14+Math.random()*.16){ reason=(reason+1)%ISI.alasan.length; if(tapSky) tapSky.launch(x,y,reason%5===4?"heart":null,null,.85); setTimeout(()=>{ showReason(); const r=$("reasonText"); r.classList.remove("new"); void r.offsetWidth; r.classList.add("new"); },750); }
 function showReason(){ $("reasonText").textContent=reason<0?t("reasonStart"):L(ISI.alasan[reason]); $("reasonCount").textContent=reason<0?"":t("reasonCount")(reason+1,ISI.alasan.length); }
 $("reasons").addEventListener("click",e=>{ if(e.target.closest("button")) return nextReason(); const r=$("reasons").getBoundingClientRect(); nextReason((e.clientX-r.left)/r.width,(e.clientY-r.top)/r.height); });
 
 /* ---------- Letter ---------- */
-$("letterBtn").onclick=()=>{ $("lantern").classList.add("open"); $("letterBtn").setAttribute("aria-expanded","true"); $("letterBody").hidden=false; Sound.chime(); };
+$("letterBtn").onclick=()=>{ $("lantern").classList.add("open"); $("letterBtn").setAttribute("aria-expanded","true"); $("letterBody").hidden=false; Sound.chime(); Confetti.go(90,true); };
+const landing=new IntersectionObserver(e=>{ if(e.some(x=>x.isIntersecting)){ $("lantern").classList.add("landed"); landing.disconnect(); } },{rootMargin:"0px 0px -12% 0px"});
 $("oldBtn").onclick=()=>{ $("oldBox").showModal(); $("oldBox").scrollTop=0; }; if(!ISI.suratLama.length) $("oldBtn").hidden=true;
 $("oldBody").replaceChildren(...ISI.suratLama.map(x=>el("p",x)));
 
@@ -141,7 +170,7 @@ function paint(){
   document.querySelectorAll("#videos figcaption").forEach((c,i)=>c.textContent=L(ISI.video[i].judul));
   document.querySelectorAll("#strip button").forEach((b,i)=>b.setAttribute("aria-label",`${t("photo")(i+1)}: ${L(ISI.foto[i].tulisan)}`));
   $("stripPrev").setAttribute("aria-label",t("prev")); $("stripNext").setAttribute("aria-label",t("next"));
-  $("closing").textContent=L(ISI.penutup); showReason(); slip(); buttons(); renderWishes(); shownSec=null;
+  $("closing").textContent=L(ISI.penutup); showReason(); slip(); annivPaint(); buttons(); renderWishes(); shownSec=null;
 }
 $("langBtn").onclick=()=>{ lang=lang==="en"?"th":"en"; store.set("lang",lang); paint(); };
 

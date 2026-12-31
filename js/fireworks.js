@@ -31,10 +31,10 @@ class Show{
     Sound.boom(x/this.w*2-1,Math.min(1,size*.8));
   }
   /* sparks fly out and hold as text, then fall */
-  write(text,y=.36,hold=3.2){
+  write(text,y=.36,hold=3.2,wide=0){
     const k=document.createElement("canvas"),H=k.height=170,x=k.getContext("2d",{willReadFrequently:true}),F='150px Chonburi, Georgia, serif'; x.font=F; const W=k.width=Math.ceil(x.measureText(text).width)+12; x.fillStyle="#fff"; x.textAlign="center"; x.textBaseline="middle"; x.font=F; x.fillText(text,W/2,H/2+4);
     const d=x.getImageData(0,0,W,H).data,pts=[],step=Show.small?6:5; for(let j=0;j<H;j+=step) for(let i=0;i<W;i+=step) if(d[(j*W+i)*4+3]>130) pts.push([i-W/2,j-H/2]);
-    const sc=Math.min(this.w*.9,this.h*1.25,980)/W,cx=this.w/2,cy=this.h*y; this.f.push({x:cx,y:cy,t:0,color:"#ffc65c",s:this.w*.7});
+    const sc=(wide||Math.min(this.w*.9,this.h*1.25,980))/W,cx=this.w/2,cy=this.h*y; this.f.push({x:cx,y:cy,t:0,color:"#ffc65c",s:wide?wide*1.6:this.w*.7});
     const cols=["#ffc65c","#ffc65c","#fff0c2","#ff8a5c"];
     pts.forEach(p=>this.p.push({x:cx,y:cy,vx:0,vy:0,life:hold+1.6,max:hold+1.6,color:cols[Math.random()*4|0],g:60,drag:1.2,h:[],sx:cx,sy:cy,tx:cx+p[0]*sc,ty:cy+p[1]*sc,hold,age:0}));
     Sound.boom(0,1);
@@ -47,6 +47,7 @@ class Show{
   frame(now){
     if(!this.visible) return; const gap=(now-this.last)/1000,dt=Math.max(0,Math.min(.1,gap)); this.last=now; this.t+=dt; const x=this.x;
     if(gap<.5){ this.slow+=((gap>.03?1:0)-this.slow)*.04; if(this.slow>.6&&this.q>.4){ this.q-=.15; this.slow=.2; } } x.clearRect(0,0,this.w,this.h);
+    if(this.under) this.under(dt,x);
     this.lamps=this.lamps.filter(l=>{ l.y-=l.v*dt; l.age+=dt; this.drawLamp(l,x); return l.y>-60; });
     x.globalCompositeOperation="lighter"; x.lineCap="round";
     this.f=this.f.filter(f=>{ f.t+=dt; const a=1-f.t/.75; if(a<=0) return false; x.globalAlpha=a*a*(Show.calm?.25:.6); x.drawImage(Show.sprite(f.color),f.x-f.s,f.y-f.s,f.s*2,f.s*2); return true; });
@@ -69,6 +70,21 @@ class Show{
 }
 
 /* Paper confetti over the whole page */
-const Confetti={ p:[], go(n=170){ if(Show.calm) return; const c=document.getElementById("confetti"); if(!this.p.length){ c.width=innerWidth; c.height=innerHeight; }
-    const run=!this.p.length; if(Show.small) n*=.6; for(let i=0;i<n;i++) this.p.push({x:Math.random()*c.width,y:-Math.random()*c.height*.9-10,v:90+Math.random()*130,a:Math.random()*6,s:6+Math.random()*7,c:Show.colors[i%8]}); if(run){ this.l=performance.now(); requestAnimationFrame(t=>this.step(t,c)); } },
-  step(t,c){ const x=c.getContext("2d"),d=Math.min(.04,(t-this.l)/1000); this.l=t; x.clearRect(0,0,c.width,c.height); this.p=this.p.filter(p=>{ p.y+=p.v*d; p.a+=d*4; x.save(); x.translate(p.x+Math.sin(p.a*.6)*24,p.y); x.rotate(p.a*.5); x.scale(1,Math.cos(p.a)); x.fillStyle=p.c; x.fillRect(-p.s/2,-p.s/3,p.s,p.s*.66); x.restore(); return p.y<c.height+20; }); if(this.p.length) requestAnimationFrame(n=>this.step(n,c)); else x.clearRect(0,0,c.width,c.height); } };
+const Confetti={ p:[], heart:new Path2D("M0 8C-14-2-9-13-3.5-13-1-13 0-10.5 0-9 0-10.5 1-13 3.5-13 9-13 14-2 0 8z"), go(n=170,hearts){ if(Show.calm) return; const c=document.getElementById("confetti"); if(!this.p.length){ c.width=innerWidth; c.height=innerHeight; }
+    const run=!this.p.length; if(Show.small) n*=.6; for(let i=0;i<n;i++) this.p.push({x:Math.random()*c.width,y:-Math.random()*c.height*.9-10,v:90+Math.random()*130,a:Math.random()*6,s:6+Math.random()*7,c:hearts?["#ff5d8f","#ffb3c4","#ffc65c","#fff0f3"][i%4]:Show.colors[i%8],h:hearts}); if(run){ this.l=performance.now(); requestAnimationFrame(t=>this.step(t,c)); } },
+  step(t,c){ const x=c.getContext("2d"),d=Math.min(.04,(t-this.l)/1000); this.l=t; x.clearRect(0,0,c.width,c.height); this.p=this.p.filter(p=>{ p.y+=p.v*d; p.a+=d*4; x.save(); x.translate(p.x+Math.sin(p.a*.6)*24,p.y); x.rotate(p.a*.5); x.scale(1,p.h?.75+.25*Math.cos(p.a):Math.cos(p.a)); x.fillStyle=p.c; if(p.h){ x.scale(p.s/11,p.s/11); x.fill(Confetti.heart); } else x.fillRect(-p.s/2,-p.s/3,p.s,p.s*.66); x.restore(); return p.y<c.height+20; }); if(this.p.length) requestAnimationFrame(n=>this.step(n,c)); else x.clearRect(0,0,c.width,c.height); } };
+
+/* Slow seasonal drift behind the five-month cake: petals, sun motes, leaves, snow, stars */
+const Drift={ kinds:["star","petal","mote","leaf","snow","star","heart"],
+  attach(show){ const n=Show.calm?14:Show.small?34:64,items=[]; show.season=0;
+    for(let i=0;i<n;i++) items.push({x:Math.random(),y:Math.random(),v:.03+Math.random()*.05,s:.6+Math.random()*.9,p:Math.random()*6,k:0});
+    show.under=(dt,x)=>{ for(const o of items){ const up=o.k===2||o.k===6; o.y+=(up?-1:1)*o.v*dt*(o.k===0||o.k===5?.25:1); o.p+=dt; if(o.y>1.05||o.y<-.05){ o.y=up?1.04:-.04; o.x=Math.random(); }
+      if(o.k!==show.season&&Math.random()<dt*1.6) o.k=show.season; this.draw(x,this.kinds[o.k],o.x*show.w+Math.sin(o.p*.8)*22,o.y*show.h,o.s,o.p); } x.globalAlpha=1; }; },
+  draw(x,k,px,py,s,p){ x.save(); x.translate(px,py); x.scale(s,s);
+    if(k==="petal"){ x.rotate(p); x.globalAlpha=.9; x.fillStyle="#ffc0d0"; x.beginPath(); x.ellipse(0,0,7,4.2,0,0,7); x.fill(); x.fillStyle="#ff8fb0"; x.beginPath(); x.ellipse(-3,0,2.6,2,0,0,7); x.fill(); }
+    else if(k==="leaf"){ x.rotate(p*.9); x.globalAlpha=.9; x.fillStyle=s>1?"#ff9a4d":"#e2683c"; x.beginPath(); x.moveTo(-9,0); x.quadraticCurveTo(0,-8,9,0); x.quadraticCurveTo(0,8,-9,0); x.fill(); x.strokeStyle="#8a3a2a"; x.lineWidth=1; x.beginPath(); x.moveTo(-11,0); x.lineTo(6,0); x.stroke(); }
+    else if(k==="snow"){ x.globalAlpha=.85; x.fillStyle="#fff"; x.beginPath(); x.arc(0,0,3.4,0,7); x.fill(); }
+    else if(k==="heart"){ x.globalAlpha=.85; x.rotate(Math.sin(p)*.3); x.scale(.75,.75); x.fillStyle=s>1?"#ff5d8f":"#ffb3c4"; x.fill(Confetti.heart); }
+    else if(k==="mote"){ x.globalAlpha=.45+.45*Math.sin(p*2); x.drawImage(Show.sprite("#ffc65c"),-13,-13,26,26); }
+    else { x.globalAlpha=.4+.5*Math.abs(Math.sin(p*1.3)); x.fillStyle="#ffe9b0"; x.beginPath(); for(let i=0;i<8;i++){ const r=i%2?1.6:6,a=i*Math.PI/4; x.lineTo(Math.cos(a)*r,Math.sin(a)*r); } x.fill(); }
+    x.restore(); } };

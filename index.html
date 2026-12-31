@@ -61,6 +61,27 @@
   </section>
 
   <div id="after" hidden>
+    <!-- ===== Five months: light the candles, bring them together ===== -->
+    <section class="anniv" id="anniv" data-lit="0">
+      <div class="season" aria-hidden="true"></div>
+      <canvas id="annivSky" aria-hidden="true"></canvas>
+      <div class="annivText" id="annivText" aria-live="polite">
+        <h2 id="annivTitle"></h2>
+        <p id="annivBody"></p>
+        <div id="since" class="since" hidden></div>
+      </div>
+      <div class="meadow" id="meadow">
+        <div class="hill" aria-hidden="true"></div>
+        <div class="glow" aria-hidden="true"></div>
+        <div class="cake" id="cake"></div>
+        <div class="pal bear" id="bear"></div>
+        <div class="pal bunny" id="bunny"></div>
+        <i class="puff"></i><i class="puff"></i><i class="puff"></i>
+        <span class="tag left" data-name="me"></span><span class="tag right" data-name="her"></span>
+      </div>
+      <button id="annivBtn" class="btn" type="button"></button>
+    </section>
+
     <!-- ===== Tap the sky ===== -->
     <section class="reasons" id="reasons">
       <canvas id="tapSky" aria-hidden="true"></canvas>
@@ -70,17 +91,6 @@
         <button id="reasonBtn" class="btn" type="button" data-t="reasonBtn"></button>
         <p id="reasonCount" class="note"></p>
       </div>
-    </section>
-
-    <!-- ===== The letter, on a sky lantern ===== -->
-    <section class="letter" id="letter">
-      <h2 data-t="letterTitle"></h2>
-      <div class="lantern" id="lantern">
-        <button id="letterBtn" type="button" aria-expanded="false" aria-controls="letterBody"><span data-t="letterBtn"></span></button>
-        <div id="letterBody" class="letterBody" hidden></div>
-        <div class="flame" aria-hidden="true"></div>
-      </div>
-      <button id="oldBtn" class="link" type="button" data-t="oldBtn"></button>
     </section>
 
     <!-- ===== Our year ===== -->
@@ -119,11 +129,21 @@
     <section class="dawn" id="dawn">
       <h2 id="closing"></h2>
       <div id="wishes" class="wishes"></div>
+      <div class="lastLetter" id="letter">
+        <h2 data-t="letterTitle"></h2>
+        <div class="lantern" id="lantern">
+          <button id="letterBtn" type="button" aria-expanded="false" aria-controls="letterBody"><span data-t="letterBtn"></span></button>
+          <div id="letterBody" class="letterBody" hidden></div>
+          <div class="flame" aria-hidden="true"></div>
+        </div>
+        <button id="oldBtn" class="link" type="button" data-t="oldBtn"></button>
+      </div>
       <button id="againBtn" class="btn" type="button" data-t="againBtn"></button>
       <div class="dawnScene" aria-hidden="true">
         <div class="sun"></div>
         <div class="land"><div class="side id"></div><div class="side th"></div></div>
         <div class="river"></div>
+        <div class="together"><i class="puff"></i><i class="puff"></i><i class="puff"></i><div class="pal bear"></div><div class="pal bunny"></div></div>
       </div>
     </section>
   </div>
@@ -150,6 +170,7 @@
 
 <script src="isi.js"></script>
 <script src="js/scenery.js"></script>
+<script src="js/couple.js"></script>
 <script src="js/sound.js"></script>
 <script src="js/fireworks.js"></script>
 <script src="js/app.js"></script>

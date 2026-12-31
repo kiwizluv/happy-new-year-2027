@@ -24,12 +24,42 @@ const ISI = {
   /* ---------- LAGU (taruh file di assets/lagu/) ---------- */
   lagu: "assets/lagu/lagu.m4a",
 
-  /* ---------- SURAT TAHUN INI ----------
+  /* ---------- ANNIVERSARY BULAN KELIMA (muncul setelah ucapan tahun baru) ---------- */
+  anniversary: {
+    mulai: "2026-08-01T00:00:00+07:00",    // awal chapter baru, dipakai untuk menghitung hari
+    judul:   { en: "Tonight we turn five months", th: "คืนนี้เราครบห้าเดือนแล้วนะ" },
+    pembuka: { en: "Our new chapter began on 1 August, so month five arrives at the very same midnight as 2027. Light a candle for each month and bring them closer.",
+               th: "บทใหม่ของเราเริ่มวันที่ 1 สิงหาคม เดือนที่ห้าเลยมาถึงพร้อมกับเที่ยงคืนของปี 2027 พอดี จุดเทียนเดือนละเล่ม แล้วพาสองตัวนี้มาหากันนะ" },
+    // 5 lilin = 5 bulan
+    lilin: [
+      { bulan: { en: "August", th: "สิงหาคม" },
+        cerita: { en: "We started again: slower, softer, more honest. Every good morning from you felt like a small flower opening.",
+                  th: "เราเริ่มต้นกันใหม่ ช้าลง อ่อนโยนขึ้น และจริงใจมากขึ้น ทุกคำว่าอรุณสวัสดิ์จากเธอ เหมือนดอกไม้เล็กๆ ที่ค่อยๆ บาน" } },
+      { bulan: { en: "September", th: "กันยายน" },
+        cerita: { en: "Long calls, silly jokes, falling asleep on video call. The distance felt a little smaller.",
+                  th: "โทรคุยกันนานๆ เล่นมุกตลก เผลอหลับไปตอนวิดีโอคอล ระยะทางเลยรู้สึกใกล้ขึ้นนิดนึง" } },
+      { bulan: { en: "October", th: "ตุลาคม" },
+        cerita: { en: "I wrote you a letter in Thai. The leaves kept falling, and I kept falling for you.",
+                  th: "ฉันเขียนจดหมายภาษาไทยถึงเธอ ใบไม้ร่วงลงมาเรื่อยๆ ส่วนฉันก็ตกหลุมรักเธอเรื่อยๆ" } },
+      { bulan: { en: "November", th: "พฤศจิกายน" },
+        cerita: { en: "It got cold. You still gave us a chance, and we found a way to keep each other warm.",
+                  th: "ช่วงที่หนาวที่สุด แต่เธอยังให้โอกาสเรา แล้วเราก็หาทางทำให้กันและกันอบอุ่นได้" } },
+      { bulan: { en: "December", th: "ธันวาคม" },
+        cerita: { en: "Our second Christmas, and tonight. Look how close they are now.",
+                  th: "คริสต์มาสที่สองของเรา แล้วก็คืนนี้ ดูสิ สองตัวนี้ใกล้กันแค่ไหนแล้ว" } }
+    ],
+    ucapan: { en: "Happy five months, Nune", th: "สุขสันต์ครบรอบห้าเดือนนะ Nune" },
+    pesan:  { en: "Five months of choosing each other from two sides of the sea. Here's to month six, and to the day this hug is real.",
+              th: "ห้าเดือนที่เราเลือกกันและกัน จากคนละฝั่งทะเล ขอให้มีเดือนที่หก และมีวันที่กอดนี้เป็นกอดจริงๆ" }
+  },
+
+  /* ---------- SURAT TAHUN INI (muncul paling akhir) ----------
      Satu baris "..." = satu paragraf. */
   surat: {
     en: [
       "My baby nune,",
       "It's 2027. You in Thailand, me in Indonesia, and the new year still reached us at exactly the same second. I like that about us.",
+      "And tonight is ours twice: a new year, and five months of our new chapter.",
       "Last New Year I made you a website too. Thank you for still being here to open the second one.",
       "2026 was not always easy. Thank you for our new chapter, for your patience, and for every small good morning that made the distance feel shorter.",
       "This year I want more ordinary days with you: long calls, silly jokes, falling asleep on video call. And one day, a midnight where I am standing right next to you.",
@@ -39,6 +69,7 @@ const ISI = {
     th: [
       "ถึง baby nune ของฉัน",
       "ปี 2027 แล้วนะ เธออยู่ไทย ฉันอยู่อินโดนีเซีย แต่ปีใหม่ก็มาถึงเราในวินาทีเดียวกันพอดี ฉันชอบเรื่องนี้ของเรามากเลย",
+      "คืนนี้เลยเป็นคืนพิเศษของเราสองเท่า ทั้งปีใหม่ และครบห้าเดือนของบทใหม่ของเรา",
       "ปีใหม่ที่แล้วฉันก็ทำเว็บไซต์ให้เธอเหมือนกัน ขอบคุณนะที่ยังอยู่ตรงนี้ เพื่อเปิดเว็บที่สองด้วยกัน",
       "ปี 2026 ไม่ได้ง่ายเสมอไป ขอบคุณสำหรับบทใหม่ของเรา ขอบคุณที่อดทน และขอบคุณสำหรับทุกคำว่าอรุณสวัสดิ์ที่ทำให้ระยะทางรู้สึกสั้นลง",
       "ปีนี้ฉันอยากมีวันธรรมดาๆ กับเธอให้มากขึ้น คุยกันนานๆ เล่นมุกตลกๆ หลับไปพร้อมกันในวิดีโอคอล และสักวันหนึ่ง ขอให้มีเที่ยงคืนที่ฉันได้ยืนอยู่ข้างๆ เธอจริงๆ",

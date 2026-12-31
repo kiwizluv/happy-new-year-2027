@@ -24,6 +24,8 @@ const Sound=(()=>{
     beat(n){ if(!ok()) return; tone("sine",95,42,.9,.28); tone("sine",85,40,.6,.25,0,.2); tone("triangle",n<=3?880:587,n<=3?870:580,.22,.5); },
     bells(){ if(!ok()) return; [392,523.25,659.25,783.99,1046.5].forEach((f,i)=>{ tone("sine",f,f*.999,.24,4.2,(i-2)*.3,i*.07); tone("sine",f*2.76,f*2.75,.05,1.6,(i-2)*.3,i*.07); }); },
     chime(){ if(ok()) [784,1175,1568].forEach((f,i)=>tone("sine",f,f*.999,.11,1.4,0,i*.09)); },
+    note(i){ if(ok()) [523.25,587.33,659.25,783.99,880].slice(i,i+1).forEach(f=>{ tone("sine",f,f*.999,.24,1.6); tone("sine",f*2,f*1.999,.09,1.1,0,.06); tone("triangle",f*1.5,f*1.499,.05,1.2,0,.12); }); },
+    blow(){ if(ok()) hiss("bandpass",700,2200,.55,.9,0,0); },
     rattle(){ if(ok()) for(let i=0;i<16;i++) hiss("bandpass",1400+Math.random()*1800,1200,.3,.05,0,i*.065+Math.random()*.02); },
     song(vol,restart){ if(!on) return; if(restart) try{song.currentTime=0}catch(e){} song.volume=restart?vol:Math.min(song.volume,vol); const p=song.play(); if(p) p.catch(()=>{}); this.fade(vol); },
     fade(to,then){ clearInterval(fadeT); fadeT=setInterval(()=>{ const d=to-song.volume; if(Math.abs(d)<.03){ song.volume=to; clearInterval(fadeT); if(to===0) song.pause(); then&&then(); } else song.volume=Math.max(0,Math.min(1,song.volume+Math.sign(d)*.025)); },70); }
