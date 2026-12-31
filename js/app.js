@@ -46,7 +46,7 @@ function tick(){
   if(state!=="before"&&state!=="final") return;
   const s=Math.ceil((target-now())/1000); if(s===shownSec) return;
   if(s<=0) return party(); shownSec=s;
-  if(s<=10){ if(state!=="final"){ document.querySelectorAll("#wishBox[open]").forEach(d=>d.close()); setState("final"); shownSec=s; }
+  if(s<=10){ if(state!=="final"){ if($("wishBox").open){ release(); $("wishBox").close(); } setState("final"); shownSec=s; }
     const n=$("finalNum"); n.textContent=s; n.classList.remove("pop"); void n.offsetWidth; n.classList.add("pop"); $("finalId").textContent=ID[s]; $("finalTh").textContent=TH[s]; Sound.beat(s); return; }
   if(s===14) Sound.fade(0);
   const p=v=>String(v).padStart(2,"0"), h=Math.floor(s/3600); digits(s<60?String(s):(h?p(h)+":":"")+p(Math.floor(s/60)%60)+":"+p(s%60));
@@ -94,11 +94,13 @@ stage.addEventListener("pointerdown",e=>{ if(state!=="party"||e.target.closest("
 
 /* ---------- Wishes ---------- */
 $("wishBtn").onclick=()=>$("wishBox").showModal(); $("wishCancel").onclick=()=>$("wishBox").close();
-$("wishForm").onsubmit=e=>{ e.preventDefault(); const v=$("wishText").value.trim(); if(!v) return; store.set("wishes",[...store.get("wishes",[]),v].slice(-12)); sky.lamp({x:.5,size:1.15,text:v,y:.98,fast:1.5}); Sound.chime(); $("wishText").value=""; $("wishBox").close(); };
-function renderWishes(){ const w=store.get("wishes",[]); $("wishes").replaceChildren(...(w.length?[el("p",t("wishBack")),...w.map(x=>el("blockquote",x)),wishShare(w)]:[])); }
+/* any length is kept in full; the lantern in the sky only carries the first words. Also called at 10 seconds so a half-typed wish is not lost */
+function release(){ const v=$("wishText").value.trim(); if(!v) return; store.set("wishes",[...store.get("wishes",[]),v]); const line=v.replace(/\s+/g," "); sky.lamp({x:.5,size:1.15,text:line.length>32?line.slice(0,30).trim()+"…":line,y:.98,fast:1.5}); Sound.chime(); $("wishText").value=""; }
+$("wishForm").onsubmit=e=>{ e.preventDefault(); release(); $("wishBox").close(); };
+function renderWishes(){ const w=store.get("wishes",[]); $("wishes").replaceChildren(...(w.length?[el("p",t("wishBack")),...w.map(x=>el("blockquote",x,x.length>90?"long":"")),wishShare(w)]:[])); }
 /* nothing is sent by the page: it opens the phone's share menu, or copies the text where there is none */
 function wishShare(w){
-  const d=el("div"),b=el("button",t("wishShare")),n=el("p"),text=[t("wishHello"),...w].join("\n"); d.className="wishShare"; b.className="btn"; b.type="button"; n.setAttribute("role","status"); d.append(b,n);
+  const d=el("div"),b=el("button",t("wishShare")),n=el("p"),text=[t("wishHello"),...w].join("\n\n"); d.className="wishShare"; b.className="btn"; b.type="button"; n.setAttribute("role","status"); d.append(b,n);
   b.onclick=async()=>{
     if(navigator.share) try{ await navigator.share({text}); return; }catch(e){ if(e.name==="AbortError") return; }
     try{ await navigator.clipboard.writeText(text); }
